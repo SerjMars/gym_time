@@ -88,7 +88,7 @@ end;
 $$;
 
 create or replace function update_session_time(
-  p_session_id bigint, p_time time,
+  p_session_id uuid, p_time time,
   p_actor_name text default null, p_actor_pin text default null, p_admin_password text default null
 )
 returns void
@@ -110,7 +110,7 @@ end;
 $$;
 
 create or replace function delete_session(
-  p_session_id bigint,
+  p_session_id uuid,
   p_actor_name text default null, p_actor_pin text default null, p_admin_password text default null
 )
 returns void
@@ -160,8 +160,8 @@ end;
 $$;
 
 grant execute on function add_session(bigint,int,date,time,text,text,text)        to anon;
-grant execute on function update_session_time(bigint,time,text,text,text)        to anon;
-grant execute on function delete_session(bigint,text,text,text)                  to anon;
+grant execute on function update_session_time(uuid,time,text,text,text)          to anon;
+grant execute on function delete_session(uuid,text,text,text)                    to anon;
 grant execute on function donate_session(int,int,text,text,text)                 to anon;
 
 
